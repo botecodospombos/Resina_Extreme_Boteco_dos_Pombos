@@ -944,16 +944,24 @@
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    document.querySelectorAll('.checkout-link').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const eventId = gerarEventId('ic');
-        try {
-          const url = new URL(btn.href);
-          url.searchParams.set('utm_content', eventId);
-          btn.href = url.toString();
-        } catch (_) {}
+document.querySelectorAll('.checkout-link').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const eventId = gerarEventId('ic');
+    try {
+      const url = new URL(btn.href);
+      const atual = new URLSearchParams(window.location.search);
+
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(param => {
+        if (atual.has(param)) {
+          url.searchParams.set(param, atual.get(param));
+        }
       });
-    });
+
+      url.searchParams.set('sck', eventId);
+      btn.href = url.toString();
+    } catch (_) {}
+  });
+});
   </script>
 </body>
 </html>
